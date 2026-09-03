@@ -10,6 +10,7 @@ import com.sun.net.httpserver.HttpExchange;
 
 import java.io.IOException;
 import java.io.StringWriter;
+import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.KeyStore;
@@ -111,7 +112,8 @@ public class FTSSealer extends Sealer {
             reply = getDelimitedValue(reply, "\"credentialIDs\":[", "]").replaceAll("\"", "");
             System.out.println("Esealing credentials : " + reply);
             response = reply.getBytes(UTF_8);
-        } catch (IOException e) {
+        } catch (UnknownHostException e) {}
+        catch (IOException e) {
             e.printStackTrace();
             System.out.println("No esealing credential found");
         }
