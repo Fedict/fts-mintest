@@ -62,7 +62,7 @@ public class Main implements HttpHandler {
 	static boolean showIDP;
 
 	boolean tokenRemoteSign = true;
-	public static boolean oAuthMode = true;
+	public static boolean oAuthMode = false;
 
 	static Properties config;
 
