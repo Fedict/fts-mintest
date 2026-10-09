@@ -1,13 +1,9 @@
 package com.bosa.testfps;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.Provider;
-import java.util.HashMap;
-import java.util.Map;
-
-/** See https://github.com/esig/dss.git
- *  dss-sources/dss-enumerations/src/main/java/eu/europa/esig/dss/enumerations/DigestAlgorithm.java */
+/**
+ * See https://github.com/esig/dss.git
+ * dss-sources/dss-enumerations/src/main/java/eu/europa/esig/dss/enumerations/DigestAlgorithm.java
+ */
 public enum DigestAlgorithm {
 
     // see DEPRECATED http://www.w3.org/TR/2012/WD-xmlsec-algorithms-20120105/
@@ -51,7 +47,8 @@ public enum DigestAlgorithm {
         this(name, javaName, oid, xmlId, 0);
     }
 
-    DigestAlgorithm(final String name, final String javaName, final String oid, final String xmlId, final int saltLength) {
+    DigestAlgorithm(final String name, final String javaName, final String oid, final String xmlId,
+            final int saltLength) {
         this.name = name;
         this.javaName = javaName;
         this.oid = oid;

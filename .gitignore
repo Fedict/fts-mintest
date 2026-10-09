@@ -2,3 +2,10 @@
 /test_fps/node_modules/*
 /test_fps/files/signed/*
 .idea/*
+test_fps/files/unsigned/xtest.pdf
+test_fps/files/validate/cert4.crt
+test_fps/files/validate/testnok.xml
+test_fps/files/validate/timestamp1.crt
+test_fps/src/main/resources/SepiaJusticePrivateKey
+test_fps/config.txt
+test_fps/package-lock.json
