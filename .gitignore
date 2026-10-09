@@ -1,7 +1,6 @@
 /test_fps/target/*
 /test_fps/node_modules/*
 /test_fps/files/signed/*
-.idea/*
 test_fps/files/unsigned/xtest.pdf
 test_fps/files/validate/cert4.crt
 test_fps/files/validate/testnok.xml
