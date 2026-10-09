@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test:TestDoc xmlns:just="http://testNS/test#">
+    <test:Manifest Id="Manifest">
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.651.3">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>bmN06+wOFK0OwSA2OsLrfoH+bxRIFVuK2jFAtUH8lwU=</test:DigestValue>
+        </test:Reference>
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.663">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>LirVw1QmHvAiaS+sEzd1O6lhdq7VHgFDT/u+rWN4KSQ=</test:DigestValue>
+        </test:Reference>
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.660">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>FcX9TY0Ki08LI9OEOGdVUmJ9yTJbD4yYrR6m0lrlAPU=</test:DigestValue>
+        </test:Reference>
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.661">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>D4d+Dhh5LWq6nMoOJqz9HTWmVnXmfECAPSm12sKnudY=</test:DigestValue>
+        </test:Reference>
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.659.1">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>1EWltAc6VyzqATGIC3ciTwoU5gNJQVuQ8CA8Kqh0tHU=</test:DigestValue>
+        </test:Reference>
+        <test:Reference URI="urn:oid:1.3.6.1.4.1.35390.11.1.2.214407.2022.653">
+            <test:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+            <test:DigestValue>Rn8EMNy2AqsidyYAmRyoNbJyAQ0dAX+AU19gjmttX48=</test:DigestValue>
+        </test:Reference>
+    </test:Manifest>
+</test:TestDoc>

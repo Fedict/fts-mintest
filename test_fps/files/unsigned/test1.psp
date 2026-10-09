@@ -1,19 +1,21 @@
 {
-  "bgColor" : "#D0D0D0",
-  "texts" : {
-    "en": "Signed by %gn% %sn%\nOn %d(YYYY d MMM HH mm Z)%",
-    "nl": "Getekend door %gn% %sn%\nOp %d(YYYY d MMM HH mm X)%",
-    "fr": "Signé par %gn% %sn%\nLe %d(YYYY d MMM HH mm z)%",
-    "de": "Unterzeichnet von %gn% %sn%\nAm %d(YYYY d MMM HH mm z)%"
+  "texts": {
+    "fr": "Signé par %gn% %sn%\nLe %d(d MMM YYYY z - HH:mm)%",
+    "en": "Signed by %gn% %sn%\nOn %d(d MMM YYYY z - HH:mm )%",
+    "de": "Unterzeichnet von %gn% %sn%\nAm %d(HH:mm MMM d YYYY z)%",
+    "nl": "Getekend door %gn% %sn%\nOp %d(HH:mm MMM d YYYY z)%"
   },
-  "font": "freescpt",
-  "textSize" : 14,
-  "textPadding" : 20,
-  "textAlignH" : "CENTER",
-  "textAlignV" : "MIDDLE",
-  "textPos" : "BOTTOM",
-  "textColor" : "#0000FF",
-  "defaultCoordinates" : "1,30,20,120,60",
-  "imageDpi" : 400,
-  "image" : "ZGVmYXVsdA=="
+  "textPos": "BOTTOM",
+  "bgColor": "TRANSPARENT",
+  "font": "Montserrat-Regular",
+  "textColor": "#000000",
+  "textPadding": 10,
+  "textWrapping": "FONT_BASED",
+  "textAlignH": "CENTER",
+  "textAlignV": "MIDDLE",
+  "textSize": "12",
+  "bodyBgColor": "#D0D0D0",
+  "version": "2",
+  "rotation": "NONE"
 }
+ 
