@@ -11,8 +11,6 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
-import java.util.List;
-import java.util.Base64;
 
 import com.sun.net.httpserver.HttpServer;
 import com.sun.net.httpserver.HttpHandler;
@@ -509,10 +507,11 @@ public class Main implements HttpHandler {
     private void handleJsonSign(HttpExchange httpExch, Map<String, String> queryParams) throws Exception {
         getNewClient();
         String json = makeJson(queryParams.get("json"));
+        boolean multidoc = json.contains("inputs");
 
         List<String> filesToUpload = new ArrayList<>();
+        String filename = null;
         String outFiles;
-        boolean multidoc = json.contains("inputs");
         if (multidoc) {
             System.out.println("Multifile");
             json = json.replaceFirst("\\{", "{\n\"bucket\":\"" + s3UserName + "\",\n"
@@ -522,13 +521,30 @@ public class Main implements HttpHandler {
             if (outFiles != null && outFiles.isEmpty())
                 outFiles = null;
 
+            boolean multiBatch = queryParams.get("times") != null;
+            if (multiBatch) {
+                // json.replaceAll("(?s).*\"inputs\": \\[(.*)\\].*", "$1");
+                filename = json.replaceAll("(?s).*filePath\": *\"([^\"]*)\".*", "$1");
+                String ext = filename.replaceAll(".*\\.(.*)", "$1");
+                // Multiply the inputs array according to the "times" parameter
+                String multipleInputs = "";
+                int count = Integer.parseInt(queryParams.get("times"));
+                while (count-- != 0)
+                    multipleInputs += "{\n \"filePath\": \"" + count + "." + ext + "\"\n},";
+
+                json = json.replaceAll("(?s)(.*\"inputs\": \\[).*(\\].*)",
+                        "$1" + multipleInputs.substring(0, multipleInputs.length() - 1) + "$2");
+            }
             addTokens(json, "filePath", filesToUpload);
+
             if (outFiles == null) {
                 String prefix = getToken(json, "outPathPrefix");
                 outFiles = "";
                 for (String inFile : filesToUpload)
                     outFiles = outFiles + prefix + inFile + ",";
-                outFiles = outFiles.substring(0, outFiles.length() - 1);
+
+                if (!outFiles.isEmpty())
+                    outFiles = outFiles.substring(0, outFiles.length() - 1);
             }
 
             addTokens(json, "pspFilePath", filesToUpload);
@@ -551,7 +567,7 @@ public class Main implements HttpHandler {
             if (filesToUpload.get(i).startsWith("notFound"))
                 filesToUpload.remove(i);
 
-        uploadFiles(filesToUpload);
+        uploadFiles(filesToUpload, filename);
 
         System.out.println("Out file(s) : " + outFiles);
 
