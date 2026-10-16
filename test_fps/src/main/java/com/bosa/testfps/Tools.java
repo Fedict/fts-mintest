@@ -139,7 +139,7 @@ public class Tools {
         System.out.println(
                 "   Uploading " + (realFileName != null ? realFileName + " as " : "") + fileName
                         + " to the S3 server...");
-        File f = new File(inFilesDir, realFileName);
+        File f = new File(inFilesDir, realFileName != null ? realFileName : fileName);
         FileInputStream fis = new FileInputStream(f);
 
         getClient().putObject(
