@@ -523,14 +523,18 @@ public class Main implements HttpHandler {
 
             boolean multiBatch = queryParams.get("times") != null;
             if (multiBatch) {
-                // json.replaceAll("(?s).*\"inputs\": \\[(.*)\\].*", "$1");
+                // Saving the real filename for uploading purposes
                 filename = json.replaceAll("(?s).*filePath\": *\"([^\"]*)\".*", "$1");
                 String ext = filename.replaceAll(".*\\.(.*)", "$1");
                 // Multiply the inputs array according to the "times" parameter
                 String multipleInputs = "";
                 int count = Integer.parseInt(queryParams.get("times"));
+                String displayName = queryParams.get("displayName");
+                if (displayName == null)
+                    displayName = "";
+
                 while (count-- != 0)
-                    multipleInputs += "{\n \"filePath\": \"" + count + "." + ext + "\"\n},";
+                    multipleInputs += "{\n \"filePath\": \"" + displayName + count + "." + ext + "\"\n},";
 
                 json = json.replaceAll("(?s)(.*\"inputs\": \\[).*(\\].*)",
                         "$1" + multipleInputs.substring(0, multipleInputs.length() - 1) + "$2");
