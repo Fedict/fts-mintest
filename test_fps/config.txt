@@ -1,32 +1,12 @@
 # On which port to start this service
 port = 8081
 
-# Base URL of this service
-mintestURL = http://localhost:8081
-
-s3Url = http://127.0.0.1:9000
-dps3Url = http://127.0.0.1:9000
-s3UserName = 0qtp70go8n3gcxosz88z
-s3Passwd = Vt3e9QATFLYqfq42UFasOrlB9PXHYnILv2WAHfI3
-
 # Where to get the unsigned files and to put the signed files
 fileDir = files
 
-idpGuiUrl = http://localhost:3001
-idpAPI = http://localhost:8753
 
-#Localhost
-ftsSealerSvcURL = http://localhost:8752
-ftsSealerAPI = http://localhost:8752
-
-sepiaSealerURL = https://services-acpt.socialsecurity.be
-
-sadKeyFile = src/main/resources/sealing_sad.p12
-sadKeyPwd = 123456
-
-#Local
-signAPI = http://localhost:8751
-signValSvcURL = http://localhost:8751
+# Base URL of this service
+mintestURL = http://localhost:8081
 
 # Options: XADES_1, XADES_2, XADES_LTA, XADES_TLA_EXP_ALLOW
 xadesProfile = XADES_LTA
@@ -37,10 +17,104 @@ padesProfile = PADES_1
 showSealing=true
 showIDP=true
 
-# The redirect URL to the BOSA DSS front-ends
-guiSignURL = http://localhost:3000
-guiRemoteSignURL = http://localhost:3002
-guiRemoteTokenSignURL = http://localhost:3002
-remoteSignAPI = http://localhost:8754
+######################## Info to connect to the BOSA S3 server
 
-guiMinioUrl = http://localhost:9001
+#TA TA TA TA TA TA TA TA TA TA TA
+#s3UserName = bosaftsta
+#s3Passwd = Tw3M7P94wqfDHki
+#s3Url = https://dp.ta.fts.bosa.belgium.be
+#dps3Url = https://dp.ta.fts.bosa.belgium.be
+#guiMinioUrl = https://dpmc.ta.fts.bosa.belgium.be
+#oauthAudience = https://keycloakap.ta.fts.bosa.belgium.be/realms/minio/protocol/openid-connect/token
+#oauthHost = https://keycloakap.ta.fts.bosa.belgium.be/realms/minio/protocol/openid-connect/token
+#oauthKeyPair = -----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIAIqHTQpkFrJYD2lfdhG6MGqsF3NyAaZkGwj1S4gnW75oAoGCCqGSM49\nAwEHoUQDQgAE48tQefjAAK5Flq+ibj5MKxxgjbAM8ZuB7Nis2mlgATd066b02rY+\nLU9guD4u+zk8R9z1hhTEZFz15PPONVMkDQ==\n-----END EC PRIVATE KEY-----\n
+#keyCloakAdminUrl = https://keycloak.ta.fts.bosa.belgium.be/admin/master/console/
+
+#RC RC RC RC RC RC RC RC RC RC RC
+s3UserName = bosaftsrc
+s3Passwd = 25052C30s0669
+s3Url = https://dp.rc.fts.bosa.belgium.be
+dps3Url = https://dp.rc.fts.bosa.belgium.be
+guiMinioUrl = https://dpmc.rc.fts.bosa.belgium.be
+oauthAudience = https://keycloakap.rc.fts.bosa.belgium.be/realms/minio/protocol/openid-connect/token
+oauthHost = https://keycloakap.rc.fts.bosa.belgium.be/realms/minio/protocol/openid-connect/token
+oauthKeyPair = -----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIAIqHTQpkFrJYD2lfdhG6MGqsF3NyAaZkGwj1S4gnW75oAoGCCqGSM49\nAwEHoUQDQgAE48tQefjAAK5Flq+ibj5MKxxgjbAM8ZuB7Nis2mlgATd066b02rY+\nLU9guD4u+zk8R9z1hhTEZFz15PPONVMkDQ==\n-----END EC PRIVATE KEY-----\n
+keyCloakAdminUrl = https://keycloak.rc.fts.bosa.belgium.be/admin/master/console/
+
+#local local local local local local
+#s3Url = http://127.0.0.1:9000
+#dps3Url = http://127.0.0.1:9000
+#s3UserName = 0qtp70go8n3gcxosz88z
+#s3Passwd = Vt3e9QATFLYqfq42UFasOrlB9PXHYnILv2WAHfI3
+#guiMinioUrl = http://127.0.0.1:9001
+#oauthAudience = http://127.0.0.1:9100/realms/minio/protocol/openid-connect/token
+#oauthHost = http://127.0.0.1:9100/realms/minio/protocol/openid-connect/token
+#oauthKeyPair = -----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIAIqHTQpkFrJYD2lfdhG6MGqsF3NyAaZkGwj1S4gnW75oAoGCCqGSM49\nAwEHoUQDQgAE48tQefjAAK5Flq+ibj5MKxxgjbAM8ZuB7Nis2mlgATd066b02rY+\nLU9guD4u+zk8R9z1hhTEZFz15PPONVMkDQ==\n-----END EC PRIVATE KEY-----\n
+#keyCloakAdminUrl = XXXXXX
+
+######################## Signbox operations
+
+#TA TA TA TA TA TA TA TA TA TA TA
+#guiSignURL = https://sign.ta.fts.bosa.belgium.be
+#signValSvcURL = https://validate.ta.fts.bosa.belgium.be/signandvalidation
+
+#RC RC RC RC RC RC RC RC RC RC RC
+guiSignURL = https://sign.rc.fts.bosa.belgium.be
+signValSvcURL = https://validate.rc.fts.bosa.belgium.be/signandvalidation
+
+#Remote
+#TA TA TA TA TA TA TA TA TA TA TA
+guiRemoteSignURL = http://remotesign.ta.fts.bosa.belgium.be
+remoteSignAPI=http://remotesign.ta.fts.bosa.belgium.be/srvremotesign
+
+#RC RC RC RC RC RC RC RC RC RC RC
+#guiRemoteSignURL = http://remotesign.rc.fts.bosa.belgium.be
+#remoteSignAPI=http://remotesign.rc.fts.bosa.belgium.be/srvremotesign
+
+#local local local local local local
+#guiSignURL = http://localhost:3000
+#signValSvcURL = http://localhost:8751
+
+#Remote
+#remoteSignAPI = http://localhost:8754
+guiRemoteSignURL = http://localhost:3002
+
+######################## Token operations
+
+#Remote
+#Local
+remoteTokenSignAPI=http://localhost:3002
+guiRemoteTokenSignURL=http://localhost:3002
+
+#Remote
+#TA TA TA TA TA TA TA TA TA TA TA
+#remoteTokenSignAPI=https://guiremotesign.ta.fts.bosa.belgium.be
+#guiRemoteTokenSignURL=https://guiremotesign.ta.fts.bosa.belgium.be
+
+#RC RC RC RC RC RC RC RC RC RC RC
+#remoteTokenSignAPI=https://guiremtokensign.rc.fts.bosa.belgium.be/srvremotesign
+#guiRemoteTokenSignURL=https://guiremtokensign.rc.fts.bosa.belgium.be
+
+#local local local local local local
+#remoteTokenSignAPI = http://localhost:8754
+#guiRemoteTokenSignURL = http://localhost:3002
+
+fspClientId = dfb0b573-9186-437b-a384-28f6d81f0c14
+fspAuthUrl = https://rsign.fsp.services.ta.belgium.be/api/seal/oauth2/token
+fspSealingUrl = https://rsign.fsp.services.ta.belgium.be/api/seal/v1/
+fspAuthAudience	= https://keycloak.qa2.bosa.be.zetes.internal/realms/RSSPSEALING
+fspSealingKey = -----BEGIN PRIVATE KEY-----\nMEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCAnCKSYqJqyyO9RlVOn\nBpwV5TntwOnuu2g0GOQTxqaeiw==\n-----END PRIVATE KEY-----\n
+
+
+
+idpGuiUrl = http://localhost:3001
+idpUrl = http://localhost:8753
+
+easealingUrl = http://localhost:8752
+easealingSvcUrl = http://localhost:8752
+
+sepiaSealingUrl = https://services-acpt.socialsecurity.be
+
+sadKeyFile = src/main/resources/sealing_sad.p12
+sadKeyPwd = 123456
+
