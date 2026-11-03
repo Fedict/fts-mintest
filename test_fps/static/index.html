@@ -106,13 +106,13 @@
                     <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outFilePath'@s'sig_test.pdf'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@S'drawable'@strue@c@C@c&language=nl">
                             Bulk signing single PDF file preview (drawable)</a></li>
-                    <li><a
+                    <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outPathPrefix'@s'OUT_'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@c@C@c&language=fr&times=55">
                             Test batch maxSignatures files</a></li>
                     <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outPathPrefix'@s'OUT_'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@c@C@c&language=fr&times=45&displayName=Reasonably_long_name">
                             Test batch FAS authorization_details limits</a></li>
-                    <li><a
+                    <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outFilePath'@s'sig_test.xml'@S'signProfile'@s'XADES_1'@S'signTimeout'@s2@S'inputs'@s@O@o'filePath'@s'test.xml'@c@C@c&language=nl">
                             test.xml with signTimeout=2</a></li>
                     <li><a target="sign"
@@ -142,23 +142,27 @@
                 <IDP>
                     <p>Select an IDP test case (<a target="swagger" href="/swagger?to=idp">SWAGGER API Doc</a>):</p>
                     <ul>
-                        <li><a href="/idp_jump?client_id=IAMFAS&scope=profile%20openid">IDP Fas redirect</a></li>
+                        <li><a target="idp" href="/idp_jump?client_id=IAMFAS&scope=profile%20openid">IDP Fas
+                                redirect</a></li>
                     </ul>
                 </IDP>
                 <SEALING>
                     <p>Select an ESealing test case (<a target="swagger" href="/swagger?to=seal">SWAGGER API Doc</a>):
                     </p>
                     <ul>
-                        <li><a href="/seal?inFile=test.pdf&outFile=out.pdf&profile=PADES_1&lang=en&cred=final_sealing">Seal
+                        <li><a target="seal"
+                                href="/seal?inFile=test.pdf&outFile=out.pdf&profile=PADES_1&lang=en&cred=final_sealing">Seal
                                 PADES_1 "test.pdf" with "Final Sealing" cert</a></li>
-                        <li><a
+                        <li><a target="seal"
                                 href="/seal?inFile=test.xml&outFile=out.xml&profile=XADES_LTA&lang=fr&cred=interm_sealing">Seal
                                 XADES_LTA "test.xml" with "Intermediate Sealing" cert</a></li>
-                        <li><a href="/seal?inFile=test.pdf&outFile=out.pdf&profile=PADES_JUSTICE_SEPIA_TEST&lang=nl">Seal
+                        <li><a target="seal"
+                                href="/seal?inFile=test.pdf&outFile=out.pdf&profile=PADES_JUSTICE_SEPIA_TEST&lang=nl">Seal
                                 PADES_MINTEST_SEALING "test.pdf" with Sepia cert</a></li>
-                        <li><a href="/seal?inFile=test.xml&outFile=out.xml&profile=XADES_JUSTACT_SEPIA_TEST&lang=fr">Seal
+                        <li><a target="seal"
+                                href="/seal?inFile=test.xml&outFile=out.xml&profile=XADES_JUSTACT_SEPIA_TEST&lang=fr">Seal
                                 XADES_MINTEST_SEALING "test.xml" with Sepia cert</a></li>
-                        <li><a
+                        <li><a target="seal"
                                 href="/seal?inFile=test.pdf&outFile=zetes_sealed.pdf&cred=ZETES&profile=PADES_LTA_ZETES_TEST&lang=fr">Seal
                                 "test.pdf" with Zetes Backend</a></li>
                     </ul>
@@ -181,23 +185,24 @@
                 <p>Miscelaneous :</p>
                 <ul>
                     <p>Remote sign (<a target="swagger" href="/swagger?to=rsign">SWAGGER api</a>):</p>
-                    <li><a href="/jumpToRemoteSign?uri=onboarding&uiLanguage=en&requestId=123456789A&logging=DEBUG&leavingURI=http%3A%2F%2Fwww.google.com"
-                            target="onboard">Remote sign onboarding</a></li>
+                    <li><a target="onboard"
+                            href="/jumpToRemoteSign?uri=onboarding&uiLanguage=en&requestId=123456789A&logging=DEBUG&leavingURI=http%3A%2F%2Fwww.google.com">Remote
+                            sign onboarding</a></li>
                     <li><a target="settings" href="/jumpToRemoteSign?uri=account&uiLanguage=nl&logging=DEBUG">Direct
                             User Settings</a></li>
                     <li><a target="fts" href="/jumpToRemoteSign?uri=&logging=DEBUG&uiLanguage=fr">new FTS</a></li>
                     <li><a target="fts" href="/jumpToRemoteSign?uri=&logging=DEBUG&uiLanguage=fr&clearSession">new FTS
                             with cleared Session</a></li>
-                    <li><a target="pp"
+                    <li><a target="info"
                             href="/jumpToRemoteSign?uri=docs/privacynotice&logging=DEBUG&uiLanguage=de">Privacy
                             Notice</a></li>
-                    <li><a target="tandc"
+                    <li><a target="info"
                             href="/jumpToRemoteSign?uri=docs/termsandconditions&logging=DEBUG&uiLanguage=fr">Terms and
                             Conditions</a></li>
-                    <li><a target="cookies"
+                    <li><a target="info"
                             href="/jumpToRemoteSign?uri=docs/cookiepolicy&logging=DEBUG&uiLanguage=en">Cookie Policy</a>
                     </li>
-                    <li><a target="access"
+                    <li><a target="info"
                             href="/jumpToRemoteSign?uri=docs/accessibility&logging=DEBUG&uiLanguage=nl">Accessibility</a>
                     </li>
                     <li><a href="/jumpToJwkUri" target="jwk">JWK</a></li>
