@@ -20,7 +20,6 @@ import java.security.interfaces.ECPrivateKey;
 import java.util.Enumeration;
 
 import static com.bosa.testfps.Main.*;
-import static com.bosa.testfps.Main.sadKeyPwd;
 import static com.bosa.testfps.Tools.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
@@ -37,7 +36,8 @@ public class FTSSealer extends Sealer {
     @Override
     String[] getCertificates() throws Exception {
         String payLoad = "{\"requestID\":\"11668786643409505247592754000\",\"credentialID\":\"" + cred +
-                "\",\"lang\":\"" + lang + "\",\"returnCertificates\":\"chain\",\"certInfo\":true,\"authInfo\":true,\"profile\":\"http://uri.etsi.org/19432/v1.1.1/credentialinfoprotocol#\"}";
+                "\",\"lang\":\"" + lang
+                + "\",\"returnCertificates\":\"chain\",\"certInfo\":true,\"authInfo\":true,\"profile\":\"http://uri.etsi.org/19432/v1.1.1/credentialinfoprotocol#\"}";
         String reply = postJson(config.getProperty("ftsSealerSvcURL") + "/credentials/info", payLoad, AUTHORIZATION);
 
         return getDelimitedValue(reply, "\"certificates\":[", "]").split(",");
@@ -50,18 +50,18 @@ public class FTSSealer extends Sealer {
         digest.setHashAlgorithmOID(digestAlgo.oid);
         String sad = makeSAD(digest);
         String payLoad = "{\"operationMode\":\"S\",\"requestID\":\"11668768431957487036136225500\"," +
-                "\"optionalData\":{\"returnSigningCertificateInfo\":true,\"returnSupportMultiSignatureInfo\":true,\"returnServicePolicyInfo\":true,\"returnSignatureCreationPolicyInfo\":true,\"returnCredentialAuthorizationModeInfo\":true,\"returnSoleControlAssuranceLevelInfo\":true}" +
+                "\"optionalData\":{\"returnSigningCertificateInfo\":true,\"returnSupportMultiSignatureInfo\":true,\"returnServicePolicyInfo\":true,\"returnSignatureCreationPolicyInfo\":true,\"returnCredentialAuthorizationModeInfo\":true,\"returnSoleControlAssuranceLevelInfo\":true}"
+                +
                 ",\"validity_period\":null,\"credentialID\":\"" + cred +
                 "\",\"lang\":\"" + lang + "\"," +
-                "\"numSignatures\":1,\"policy\":null,\"signaturePolicyID\":null,\"signAlgo\":\"1.2.840.10045.4.3.2\",\"signAlgoParams\":null,\"response_uri\":null,\"documentDigests\":{\"hashes\":[\"" + hashToSign +
+                "\"numSignatures\":1,\"policy\":null,\"signaturePolicyID\":null,\"signAlgo\":\"1.2.840.10045.4.3.2\",\"signAlgoParams\":null,\"response_uri\":null,\"documentDigests\":{\"hashes\":[\""
+                + hashToSign +
                 "\"],\"hashAlgorithmOID\":\"" + digestAlgo.oid + "\"},\"sad\":\"" + sad + "\"}";
 
         String reply = postJson(config.getProperty("ftsSealerSvcURL") + "/signatures/signHash", payLoad, AUTHORIZATION);
 
         return getDelimitedValue(reply, "\"signatures\":[\"", "\"]}");
     }
-
-
 
     static String makeSAD(Digest documentDigests) throws Exception {
         KeyStore ks = KeyStore.getInstance("PKCS12");
@@ -72,8 +72,8 @@ public class FTSSealer extends Sealer {
         while (aliases.hasMoreElements()) {
             String alias = aliases.nextElement();
             if (ks.isKeyEntry(alias)) {
-                KeyStore.PrivateKeyEntry entry = (KeyStore.PrivateKeyEntry)
-                        ks.getEntry(alias, new KeyStore.PasswordProtection(sadKeyPwd.toCharArray()));
+                KeyStore.PrivateKeyEntry entry = (KeyStore.PrivateKeyEntry) ks.getEntry(alias,
+                        new KeyStore.PasswordProtection(sadKeyPwd.toCharArray()));
                 sadSignKey = entry.getPrivateKey();
                 sadSignCert = (X509Certificate) (entry.getCertificateChain())[0];
                 break;
@@ -87,7 +87,8 @@ public class FTSSealer extends Sealer {
         String sadData = out.toString();
 
         // Create the JWS header,
-        // the kid (key id) value = the certificate serial number, hex encoded (no capitals)
+        // the kid (key id) value = the certificate serial number, hex encoded (no
+        // capitals)
         String sadSigSerialNr = sadSignCert.getSerialNumber().toString(16);
         System.out.println("SAD Serial number: " + sadSigSerialNr);
 
@@ -104,18 +105,23 @@ public class FTSSealer extends Sealer {
 
     static void getCredentials(HttpExchange httpExch) throws Exception {
         byte[] response = null;
-        try {
-            String json = "{\"requestID\":\"11668764926004483530182899800\",\"lang\":\"en\",\"certificates\":\"chain\",\"certInfo\":false,\"authInfo\":false,\"profile\":\"http://uri.etsi.org/19432/v1.1.1/certificateslistprotocol#\",\"signerIdentity\":null}";
+        if (showSealing) {
+            try {
+                String json = "{\"requestID\":\"11668764926004483530182899800\",\"lang\":\"en\",\"certificates\":\"chain\",\"certInfo\":false,\"authInfo\":false,\"profile\":\"http://uri.etsi.org/19432/v1.1.1/certificateslistprotocol#\",\"signerIdentity\":null}";
 
-            String reply = postJson(config.getProperty("ftsSealerSvcURL") + "/credentials/list", json, AUTHORIZATION);
+                String reply = postJson(config.getProperty("ftsSealerSvcURL") + "/credentials/list", json,
+                        AUTHORIZATION);
 
-            reply = getDelimitedValue(reply, "\"credentialIDs\":[", "]").replaceAll("\"", "");
-            System.out.println("Esealing credentials : " + reply);
-            response = reply.getBytes(UTF_8);
-        } catch (UnknownHostException e) {}
-        catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("No esealing credential found");
+                reply = getDelimitedValue(reply, "\"credentialIDs\":[", "]").replaceAll("\"", "");
+                System.out.println("Esealing credentials : " + reply);
+                response = reply.getBytes(UTF_8);
+            } catch (UnknownHostException e) {
+            } catch (IOException e) {
+                e.printStackTrace();
+                System.out.println("No esealing credential found");
+            }
+        } else {
+            response = "".getBytes(UTF_8);
         }
         respond(httpExch, 200, "text/html", response);
     }
