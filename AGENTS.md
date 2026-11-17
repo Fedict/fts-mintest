@@ -1,5 +1,17 @@
 # AI agent instructions
 
+## Local Java toolchain (Windows)
+
+- Run Maven using the Maven installation under `C:\Users\airli\.maven\`;
+  locate its `bin\mvn.cmd` rather than relying on a Maven found on `PATH` or a
+  project wrapper.
+- Select the JDK required by the project from `C:\Users\airli\.jdks\` and use
+  it for Maven.
+- Pass `-Dmaven.repo.local=C:\Users\airli\.m2` to every Maven invocation so
+  dependencies use the designated local repository.
+- If the required installation or JDK is unavailable under these paths, stop
+  and ask before falling back to another toolchain.
+
 ## Repository model
 
 - Start with [docs/ai-project-model.md](docs/ai-project-model.md) to locate
