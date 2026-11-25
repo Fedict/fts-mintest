@@ -5,10 +5,28 @@ import io.minio.MinioClient;
 import io.minio.PutObjectArgs;
 import io.minio.credentials.ClientGrantsProvider;
 import io.minio.credentials.Jwt;
+import org.bouncycastle.asn1.ASN1ObjectIdentifier;
+import org.bouncycastle.asn1.ASN1Sequence;
+import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
+import org.bouncycastle.asn1.sec.ECPrivateKey;
+import org.bouncycastle.asn1.util.ASN1Dump;
+import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.ECNamedCurveTable;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
+import org.bouncycastle.util.io.pem.PemObject;
+import org.bouncycastle.math.ec.ECPoint;
+import org.bouncycastle.openssl.PEMKeyPair;
+import org.bouncycastle.openssl.PEMParser;
+import org.bouncycastle.openssl.jcajce.JcaPEMWriter;
 
 import java.io.*;
+import java.math.BigInteger;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
 import java.security.PublicKey;
 import java.security.Signature;
+import java.security.spec.ECGenParameterSpec;
 import java.security.cert.CertificateExpiredException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.CertificateNotYetValidException;
@@ -88,6 +106,62 @@ public class ScratchPad {
         }
     }
 
+    public static void generateEcKeyPairPem() throws Exception {
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("EC");
+        generator.initialize(new ECGenParameterSpec("secp256r1"));
+        KeyPair keyPair = generator.generateKeyPair();
+
+        // JDK/BC default encoding omits the curve OID and public key, so build the full SEC1 structure
+        SubjectPublicKeyInfo spki = SubjectPublicKeyInfo.getInstance(keyPair.getPublic().getEncoded());
+        BigInteger d = ((java.security.interfaces.ECPrivateKey) keyPair.getPrivate()).getS();
+        ECPrivateKey sec1 = new ECPrivateKey(256, d, spki.getPublicKeyData(), X9ObjectIdentifiers.prime256v1);
+
+        System.out.println("PEM key pair:");
+        System.out.println(toPem(new PemObject("EC PRIVATE KEY", sec1.getEncoded())));
+        System.out.println("PEM public key:");
+        System.out.println(toPem(keyPair.getPublic()));
+    }
+
+    private static String toPem(Object obj) throws IOException {
+        StringWriter sw = new StringWriter();
+        try (JcaPEMWriter writer = new JcaPEMWriter(sw)) {
+            writer.writeObject(obj);
+        }
+        return sw.toString();
+    }
+
+    public static void decodeEcPrivateKeyPem(String pem) throws Exception {
+        Object parsed = new PEMParser(new StringReader(pem)).readObject();
+        if (!(parsed instanceof PEMKeyPair)) {
+            throw new IllegalArgumentException("Not an EC key pair PEM: "
+                    + (parsed == null ? "null" : parsed.getClass().getName()));
+        }
+        PrivateKeyInfo pkInfo = ((PEMKeyPair) parsed).getPrivateKeyInfo();
+        ECPrivateKey sec1 = ECPrivateKey.getInstance(pkInfo.parsePrivateKey());
+
+        System.out.println("Structure (SEC1 ECPrivateKey):");
+        System.out.println(ASN1Dump.dumpAsString(sec1.toASN1Primitive(), true));
+
+        ASN1ObjectIdentifier curveOid = ASN1ObjectIdentifier.getInstance(sec1.getParametersObject());
+        X9ECParameters params = ECNamedCurveTable.getByOID(curveOid);
+        System.out.println("Version        : " + ((ASN1Sequence) sec1.toASN1Primitive()).getObjectAt(0));
+        System.out.println("Curve OID      : " + curveOid);
+        System.out.println("Curve name     : " + ECNamedCurveTable.getName(curveOid));
+        System.out.println("Key size (bits): " + params.getN().bitLength());
+
+        BigInteger d = sec1.getKey();
+        System.out.println("Private scalar d (hex): " + d.toString(16));
+
+        ECPoint q = params.getCurve().decodePoint(sec1.getPublicKey().getOctets()).normalize();
+        System.out.println("Public key X (hex): " + q.getAffineXCoord().toBigInteger().toString(16));
+        System.out.println("Public key Y (hex): " + q.getAffineYCoord().toBigInteger().toString(16));
+        System.out.println("Public point encoding: "
+                + (sec1.getPublicKey().getOctets()[0] == 4 ? "uncompressed" : "compressed"));
+
+        ECPoint computed = params.getG().multiply(d).normalize();
+        System.out.println("Public key matches private key: " + computed.equals(q));
+    }
+
     public static void oauthTest() throws Exception {
         // final String bucket = "keycloak-ta";
         final String bucket = config.getProperty("s3UserName");
@@ -126,4 +200,5 @@ public class ScratchPad {
             System.out.println(e.errorResponse().message());
         }
     }
+
 }
