@@ -15,7 +15,6 @@ import java.security.*;
 import java.security.interfaces.ECPrivateKey;
 import java.util.Base64;
 
-
 @Getter
 public class ECJWTSignerFromPem extends JWTSigner {
     private ECPrivateKey privateKey;
@@ -26,21 +25,25 @@ public class ECJWTSignerFromPem extends JWTSigner {
         Security.addProvider(new BouncyCastleProvider());
         Object parsed = new PEMParser(new StringReader(pem)).readObject();
         JcaPEMKeyConverter converter = new JcaPEMKeyConverter();
-        if (parsed  instanceof PEMKeyPair) {
+        if (parsed instanceof PEMKeyPair) {
             privateKey = (ECPrivateKey) converter.getPrivateKey(((PEMKeyPair) parsed).getPrivateKeyInfo());
             publicKey = (ECPublicKey) converter.getPublicKey(((PEMKeyPair) parsed).getPublicKeyInfo());
-        } else throw new Exception("PEM Issue");
+        } else
+            throw new Exception("PEM Issue");
 
         testKeypair(privateKey, publicKey);
 
-        kid = Base64.getEncoder().withoutPadding().encodeToString(MessageDigest.getInstance("SHA-256").digest(publicKey.getEncoded()));
+        kid = Base64.getEncoder().withoutPadding()
+                .encodeToString(MessageDigest.getInstance("SHA-256").digest(publicKey.getEncoded()));
 
-        System.out.println("Private Key : " + Base64.getEncoder().encodeToString(privateKey.getEncoded()));
+        System.out.println("Private Key (First 20 chars) : "
+                + Base64.getEncoder().encodeToString(privateKey.getEncoded()).substring(0, 20));
         System.out.println("Public Key : " + Base64.getEncoder().encodeToString(publicKey.getEncoded()));
         System.out.println("Kid : " + kid);
     }
 
-    private void testKeypair(ECPrivateKey privateKey, ECPublicKey publicKey) throws NoSuchAlgorithmException, InvalidKeyException, SignatureException {
+    private void testKeypair(ECPrivateKey privateKey, ECPublicKey publicKey)
+            throws NoSuchAlgorithmException, InvalidKeyException, SignatureException {
         Signature ecdsaSign = Signature.getInstance("SHA256withECDSA");
         ecdsaSign.initSign(privateKey);
         byte[] data = "Data to sign".getBytes();
@@ -53,7 +56,8 @@ public class ECJWTSignerFromPem extends JWTSigner {
         ecdsaVerify.update(data);
         boolean isValid = ecdsaVerify.verify(signature);
 
-        if (!isValid) throw new SignatureException("Signature verification failed");
+        if (!isValid)
+            throw new SignatureException("Signature verification failed");
     }
 
     @Override
