@@ -33,7 +33,7 @@ public class ECJWTSignerFromPem extends JWTSigner {
 
         testKeypair(privateKey, publicKey);
 
-        kid = Base64.getEncoder().withoutPadding()
+        kid = Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(MessageDigest.getInstance("SHA-256").digest(publicKey.getEncoded()));
 
         System.out.println("Private Key (First 20 chars) : "

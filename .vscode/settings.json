@@ -1,3 +1,4 @@
 {
-    "window.title": "MINTEST - ${activeEditorShort}"
+    "window.title": "MINTEST - ${activeEditorShort}",
+    "java.compile.nullAnalysis.mode": "automatic"
 }
