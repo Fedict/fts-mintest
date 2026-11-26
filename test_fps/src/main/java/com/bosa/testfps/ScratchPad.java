@@ -34,6 +34,7 @@ import java.security.cert.X509Certificate;
 import java.util.*;
 
 import static com.bosa.testfps.Main.config;
+import static com.bosa.testfps.Main.secConfig;
 import static com.bosa.testfps.Sealing.getAccessToken;
 import static com.bosa.testfps.Tools.*;
 
@@ -111,7 +112,8 @@ public class ScratchPad {
         generator.initialize(new ECGenParameterSpec("secp256r1"));
         KeyPair keyPair = generator.generateKeyPair();
 
-        // JDK/BC default encoding omits the curve OID and public key, so build the full SEC1 structure
+        // JDK/BC default encoding omits the curve OID and public key, so build the full
+        // SEC1 structure
         SubjectPublicKeyInfo spki = SubjectPublicKeyInfo.getInstance(keyPair.getPublic().getEncoded());
         BigInteger d = ((java.security.interfaces.ECPrivateKey) keyPair.getPrivate()).getS();
         ECPrivateKey sec1 = new ECPrivateKey(256, d, spki.getPublicKeyData(), X9ObjectIdentifiers.prime256v1);
@@ -168,7 +170,7 @@ public class ScratchPad {
 
         final String minioEndpoint = config.getProperty("dps3Url");
 
-        JWTSigner signer = new ECJWTSignerFromPem(config.getProperty("oauthKeyPair"));
+        JWTSigner signer = new ECJWTSignerFromPem(secConfig.getProperty("oauthKeyPair"));
         OAuthInfo fspAuth = new OAuthInfo(null, bucket, config.getProperty("oauthAudience"), JWSAlgorithm.ES256,
                 signer);
 

@@ -64,8 +64,10 @@ public class FTSSealer extends Sealer {
     }
 
     static String makeSAD(Digest documentDigests) throws Exception {
+        char[] sadKeyPwd = secConfig.getProperty("sadKeyPwd").toCharArray();
+
         KeyStore ks = KeyStore.getInstance("PKCS12");
-        ks.load(Files.newInputStream(Paths.get(sadKeyFile)), sadKeyPwd.toCharArray());
+        ks.load(Files.newInputStream(Paths.get(sadKeyFile)), sadKeyPwd);
         Enumeration<String> aliases = ks.aliases();
         PrivateKey sadSignKey = null;
         X509Certificate sadSignCert = null;
@@ -73,7 +75,7 @@ public class FTSSealer extends Sealer {
             String alias = aliases.nextElement();
             if (ks.isKeyEntry(alias)) {
                 KeyStore.PrivateKeyEntry entry = (KeyStore.PrivateKeyEntry) ks.getEntry(alias,
-                        new KeyStore.PasswordProtection(sadKeyPwd.toCharArray()));
+                        new KeyStore.PasswordProtection(sadKeyPwd));
                 sadSignKey = entry.getPrivateKey();
                 sadSignCert = (X509Certificate) (entry.getCertificateChain())[0];
                 break;

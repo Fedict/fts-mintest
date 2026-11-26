@@ -48,21 +48,20 @@ public class Main implements HttpHandler {
     static Boolean cleanupTempFiles;
 
     static String s3UserName;
-    static String s3Passwd;
 
     static File filesDir;
     static File inFilesDir;
     static File outFilesDir;
 
     static String sadKeyFile;
-    static String sadKeyPwd;
     static boolean showSealing;
     static boolean showIDP;
 
     boolean tokenRemoteSign = true;
     public static boolean oAuthMode = false;
 
-    static Properties config;
+    static Properties config = new Properties();
+    static Properties secConfig = new Properties();
 
     // Default profiles
     static String XADES_DEF_PROFILE = "XADES_1";
@@ -92,22 +91,25 @@ public class Main implements HttpHandler {
     /** Start of the program */
     public static void main(String[] args) throws Exception {
 
-        // Read the config file
-        config = new Properties();
-        config.load(Files.newInputStream(Paths.get("config.txt")));
-
-        // testSignature();
-        // calcPolicyHashes();
-        // oauthTest();
-
         Properties properties = System.getProperties();
         System.out.println("************************* System Properties *****************************************");
         properties.forEach((k, v) -> System.out.println(k + ":" + v));
 
+        try (InputStream input = Files.newInputStream(Paths.get("config.txt"))) {
+            config.load(input);
+        }
         System.out.println("*********************** Application Properties ***************************************");
         config.forEach((k, v) -> System.out.println(k + ":" + v));
 
         System.out.println("********************************* Go *************************************************");
+
+        try (InputStream input = Files.newInputStream(Paths.get("configSec.txt"))) {
+            secConfig.load(input);
+        }
+
+        // testSignature();
+        // calcPolicyHashes();
+        // oauthTest();
 
         int port = Integer.parseInt(config.getProperty("port"));
 
@@ -115,10 +117,8 @@ public class Main implements HttpHandler {
         cleanupTempFiles = cleanupTempFilesStr == null || Boolean.parseBoolean(cleanupTempFilesStr);
 
         s3UserName = config.getProperty("s3UserName");
-        s3Passwd = config.getProperty("s3Passwd");
 
         sadKeyFile = config.getProperty("sadKeyFile");
-        sadKeyPwd = config.getProperty("sadKeyPwd");
 
         filesDir = new File(config.getProperty("fileDir"));
         inFilesDir = new File(filesDir, UNSIGNED_DIR);
@@ -515,7 +515,7 @@ public class Main implements HttpHandler {
         if (multidoc) {
             System.out.println("Multifile");
             json = json.replaceFirst("\\{", "{\n\"bucket\":\"" + s3UserName + "\",\n"
-                    + (oAuthMode ? getOAuthCreds() : "\"password\":\"" + s3Passwd + "\","));
+                    + (oAuthMode ? getOAuthCreds() : "\"password\":\"" + secConfig.getProperty("s3Passwd") + "\","));
 
             outFiles = getToken(json, "outFilePath");
             if (outFiles != null && outFiles.isEmpty())
@@ -558,7 +558,7 @@ public class Main implements HttpHandler {
         } else {
             System.out.println("Singlefile");
             json = json.replaceFirst("\\{", "{\n\"name\":\"" + s3UserName + "\",\n"
-                    + (oAuthMode ? getOAuthCreds() : "\"pwd\":\"" + s3Passwd + "\","));
+                    + (oAuthMode ? getOAuthCreds() : "\"pwd\":\"" + secConfig.getProperty("s3Passwd") + "\","));
 
             addTokens(json, "psp", filesToUpload);
             addTokens(json, "xslt", filesToUpload);

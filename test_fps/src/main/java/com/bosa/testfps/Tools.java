@@ -185,11 +185,11 @@ public class Tools {
         MinioClient.Builder builder = MinioClient.builder().endpoint(minioUrl);
         if (!oAuthMode) {
             // Create client with user/password
-            builder.credentials(s3UserName, s3Passwd);
+            builder.credentials(s3UserName, secConfig.getProperty("s3Passwd"));
         } else {
             // Create client with keyPair
             // Get access token from oauth server (Keycloak)
-            JWTSigner signer = new ECJWTSignerFromPem(config.getProperty("oauthKeyPair"));
+            JWTSigner signer = new ECJWTSignerFromPem(secConfig.getProperty("oauthKeyPair"));
             OAuthInfo fspAuth = new OAuthInfo(null, s3UserName, config.getProperty("oauthAudience"), JWSAlgorithm.ES256,
                     signer);
             String body = getAccessToken(fspAuth, null, null, config.getProperty("oauthHost"));

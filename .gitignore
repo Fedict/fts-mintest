@@ -8,3 +8,4 @@ test_fps/files/validate/timestamp1.crt
 test_fps/src/main/resources/SepiaJusticePrivateKey
 test_fps/config.txt
 test_fps/package-lock.json
+test_fps/configSec.txt
