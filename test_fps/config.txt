@@ -1,0 +1,110 @@
+# On which port to start this service
+port = 8081
+
+# Where to get the unsigned files and to put the signed files
+fileDir = files
+
+
+# Base URL of this service
+mintestURL = http://localhost:8081
+
+# Options: XADES_1, XADES_2, XADES_LTA, XADES_TLA_EXP_ALLOW
+xadesProfile = XADES_LTA
+
+# Options: PADES_1, PADES_LTA, PADES_LTA_EXP_ALLOW
+padesProfile = PADES_1
+
+showSealing=true
+showIDP=true
+
+######################## Info to connect to the BOSA S3 server
+
+#TA TA TA TA TA TA TA TA TA TA TA
+#s3UserName = bosaftsta
+#s3Url = https://dp.ta.esign.belgium.be
+#dps3Url = https://dp.ta.esign.belgium.be
+#guiMinioUrl = https://dpmc.ta.esign.belgium.be
+#oauthAudience = https://keycloakap.ta.esign.belgium.be/realms/minio/protocol/openid-connect/token
+#oauthHost = https://keycloakap.ta.esign.belgium.be/realms/minio/protocol/openid-connect/token
+#keyCloakAdminUrl = https://keycloak.ta.esign.belgium.be/admin/master/console/
+
+#RC RC RC RC RC RC RC RC RC RC RC
+s3UserName = bosaftsrc
+s3Url = https://dp.rc.esign.belgium.be
+dps3Url = https://dp.rc.esign.belgium.be
+guiMinioUrl = https://dpmc.rc.esign.belgium.be
+oauthAudience = https://keycloakap.rc.esign.belgium.be/realms/minio/protocol/openid-connect/token
+oauthHost = https://keycloakap.rc.esign.belgium.be/realms/minio/protocol/openid-connect/token
+keyCloakAdminUrl = https://keycloak.rc.esign.belgium.be/admin/master/console/
+
+#local local local local local local
+#s3Url = http://127.0.0.1:9000
+#dps3Url = http://127.0.0.1:9000
+#s3UserName = 0qtp70go8n3gcxosz88z
+#guiMinioUrl = http://127.0.0.1:9001
+#oauthAudience = http://127.0.0.1:9100/realms/minio/protocol/openid-connect/token
+#oauthHost = http://127.0.0.1:9100/realms/minio/protocol/openid-connect/token
+#keyCloakAdminUrl = XXXXXX
+
+######################## Signbox operations
+
+#local local local local local local
+#guiSignURL = http://localhost:3000
+#signValSvcURL = http://localhost:8751
+
+#TA TA TA TA TA TA TA TA TA TA TA
+#guiSignURL = https://ta.esign.belgium.be
+#signValSvcURL = https://ta.esign.belgium.be/signandvalidation
+
+#RC RC RC RC RC RC RC RC RC RC RC
+guiSignURL = https://rc.esign.belgium.be
+signValSvcURL = https://fts.rc.esign.belgium.be/signandvalidation
+
+#Remote
+#guiRemoteSignURL = http://localhost:3002
+##remoteSignAPI = http://localhost:8754
+
+#TA TA TA TA TA TA TA TA TA TA TA
+#guiRemoteSignURL = http://ta.esign.belgium.be
+#remoteSignAPI=http://fts.ta.esign.belgium.be/srvremotesign
+
+#RC RC RC RC RC RC RC RC RC RC RC
+guiRemoteSignURL = http://rc.esign.belgium.be
+remoteSignAPI=http://fts.rc.esign.belgium.be/srvremotesign
+
+######################## Token operations
+
+#local local local local local local
+#remoteTokenSignAPI = http://localhost:8754
+#guiRemoteTokenSignURL = http://localhost:3002
+
+#Remote
+#TA TA TA TA TA TA TA TA TA TA TA
+#remoteTokenSignAPI=https://fts.ta.esign.belgium.be
+#guiRemoteTokenSignURL=https://fts.ta.esign.belgium.be
+
+#RC RC RC RC RC RC RC RC RC RC RC
+remoteTokenSignAPI=https://fts.rc.esign.belgium.be/srvremotesign
+guiRemoteTokenSignURL=https://fts.rc.esign.belgium.be
+
+######################## Sealing operations
+
+#local local local local local local
+ftsSealerSvcURL = TBD
+
+#TA TA TA TA TA TA TA TA TA TA TA
+ftsSealerSvcURL = TBD
+
+fspAuthUrl = https://rsign.fsp.services.ta.belgium.be/api/seal/oauth2/token
+fspSealingUrl = https://rsign.fsp.services.ta.belgium.be/api/seal/v1/
+fspAuthAudience	= https://keycloak.qa2.bosa.be.zetes.internal/realms/RSSPSEALING
+
+idpGuiUrl = http://localhost:3001
+idpUrl = http://localhost:8753
+
+easealingUrl = http://localhost:8752
+easealingSvcUrl = http://localhost:8752
+
+sepiaSealingUrl = https://services-acpt.socialsecurity.be
+
+sadKeyFile = src/main/resources/sealing_sad.p12

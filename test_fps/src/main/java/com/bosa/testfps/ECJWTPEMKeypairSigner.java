@@ -24,10 +24,11 @@ public class ECJWTPEMKeypairSigner extends JWTSigner {
     ECJWTPEMKeypairSigner(String privateKey) throws IOException, NoSuchAlgorithmException {
         Security.addProvider(new BouncyCastleProvider());
         Object parsed = new PEMParser(new StringReader(privateKey)).readObject();
-        KeyPair pair = new JcaPEMKeyConverter().getKeyPair((PEMKeyPair)parsed);
+        KeyPair pair = new JcaPEMKeyConverter().getKeyPair((PEMKeyPair) parsed);
         this.privateKey = (ECPrivateKey) pair.getPrivate();
 
-        kid = Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-256").digest(pair.getPublic().getEncoded()));
+        kid = Base64.getUrlEncoder()
+                .encodeToString(MessageDigest.getInstance("SHA-256").digest(pair.getPublic().getEncoded()));
     }
 
     @Override
@@ -36,5 +37,7 @@ public class ECJWTPEMKeypairSigner extends JWTSigner {
     }
 
     @Override
-    public String getKid() { return kid; }
+    public String getKid() {
+        return kid;
+    }
 }

@@ -57,7 +57,10 @@ public class GetTimeStamp {
 			}
 
 			in = con.getInputStream();
-			TimeStampResp resp = TimeStampResp.getInstance(new ASN1InputStream(in).readObject());
+			TimeStampResp resp;
+			try (ASN1InputStream asn1In = new ASN1InputStream(in)) {
+				resp = TimeStampResp.getInstance(asn1In.readObject());
+			}
 			TimeStampResponse response = new TimeStampResponse(resp);
 			response.validate(timeStampRequest);
 			PKIFailureInfo failInfo = response.getFailInfo();

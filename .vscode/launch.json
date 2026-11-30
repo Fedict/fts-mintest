@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "com.bosa.testfps.Main",
+            "projectName": "test_fps",
+            "cwd": "${workspaceFolder}/test_fps",
+            /*            "serverReadyAction": {
+                "pattern": "Surf with your browser to (http://localhost:\\d+)",
+                "uriFormat": "%s",
+                "action": "openExternally"
+            }
+*/
+        },
+        {
+            "type": "java",
+            "name": "GetTimeStamp",
+            "request": "launch",
+            "mainClass": "com.bosa.testfps.GetTimeStamp",
+            "projectName": "test_fps",
+            "cwd": "${workspaceFolder}/test_fps"
+        }
+    ]
+}
