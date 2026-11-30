@@ -102,8 +102,9 @@ public class PerfTest {
                         "{ \"signatureLevel\":\"RAW\", \"digest\":\"" + hashToSign + "\", \"digestAlgorithm\":\""
                                 + digestAlgo +
                                 "\", \"signer\":{\"enterpriseNumber\": " + oai.enterpriseNumber
-                                + ",\"certificateAlias\":\"" + oai.signerId + "\"}}",
-                        "Bearer " + oai.access_token);
+                                + ",\"certificateAlias\":\"" + oai.getSignerId()
+                                + "\"}}",
+                        "Bearer " + oai.getAccessToken());
                 sealingTime += System.currentTimeMillis() - time;
                 String signedHash = getDelimitedValue(reply, "\"signature\":\"", "\"}");
 
@@ -152,8 +153,8 @@ public class PerfTest {
                         "{ \"signatureLevel\":\"RAW\", \"digest\":\"" + dataToSign + "\", \"digestAlgorithm\":\""
                                 + digestAlgo +
                                 "\", \"signer\":{\"enterpriseNumber\": " + oai.enterpriseNumber
-                                + ",\"certificateAlias\":\"" + oai.signerId + "\"}}",
-                        "Bearer " + oai.access_token);
+                                + ",\"certificateAlias\":\"" + oai.getSignerId() + "\"}}",
+                        "Bearer " + oai.getAccessToken());
                 sealingTime += System.currentTimeMillis() - time;
                 String signedData = getDelimitedValue(reply, "\"signature\":\"", "\"}");
 

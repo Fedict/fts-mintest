@@ -37,17 +37,17 @@ public class ZetesSealer extends Sealer {
         String reply = postJson(config.getProperty("fspSealingUrl") + "v2/credentials/list", payLoad,
                 Map.of("Authorization", "Bearer " + fspAccessToken, "BelGov-Trace-Id", random, "X-UsageType",
                         "SEALING"));
-        FSPAuth.signerId = getDelimitedValue(reply, "\"credentialIDs\":[\"", "\"],");
+        FSPAuth.setSignerId(getDelimitedValue(reply, "\"credentialIDs\":[\"", "\"],"));
         return getDelimitedValue(reply, "\"certificates\":[", "],").split(",");
     }
 
     @Override
     String signHash(String hashToSign, DigestAlgorithm digestAlgo) throws Exception {
-        String authDetails = "[{\"type\":\"credential\",\"credentialID\": \"" + FSPAuth.signerId
+        String authDetails = "[{\"type\":\"credential\",\"credentialID\": \"" + FSPAuth.getSignerId()
                 + "\",\"hashAlgorithmOID\":\"2.16.840.1.101.3.4.2.1\", \"documentDigests\":[{\"hash\":\"" + hashToSign
                 + "\"}]}]";
         String fspAccessToken = getFSPAccessToken(FSPAuth, "credential", authDetails);
-        String payLoad = "{\"credentialID\":\"" + FSPAuth.signerId + "\",\"hashes\":[\"" + hashToSign
+        String payLoad = "{\"credentialID\":\"" + FSPAuth.getSignerId() + "\",\"hashes\":[\"" + hashToSign
                 + "\"],\"signAlgo\": \"1.2.840.10045.4.3.2\"}";
         String reply = postJson(config.getProperty("fspSealingUrl") + "v2/signatures/signHash", payLoad,
                 Map.of("Authorization", "Bearer " + fspAccessToken, "BelGov-Trace-Id", random, "X-UsageType",

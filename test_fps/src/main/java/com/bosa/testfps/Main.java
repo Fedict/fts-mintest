@@ -60,8 +60,8 @@ public class Main implements HttpHandler {
     boolean tokenRemoteSign = true;
     public static boolean oAuthMode = false;
 
-    static Properties config = new Properties();
-    static Properties secConfig = new Properties();
+    public static Properties config = new Properties();
+    public static Properties secConfig = new Properties();
 
     // Default profiles
     static String XADES_DEF_PROFILE = "XADES_1";
@@ -173,7 +173,7 @@ public class Main implements HttpHandler {
     public void handle(HttpExchange httpExch) throws IOException {
         try {
             String uri = httpExch.getRequestURI().toString(); // e.g. /sign?name=test.xml
-            uri = URLDecoder.decode(uri);
+            uri = URLDecoder.decode(uri, StandardCharsets.UTF_8);
             System.out.println("\nURI: " + uri);
 
             // Parse the query parameters
@@ -308,9 +308,9 @@ public class Main implements HttpHandler {
 
         if (uri.startsWith("/idp_jump")) {
             String redirectUrl = config.getProperty("idpGuiUrl") + "?redirect_uri="
-                    + URLEncoder.encode(config.getProperty("mintestURL") + "/idp_land", StandardCharsets.UTF_8.name())
+                    + URLEncoder.encode(config.getProperty("mintestURL") + "/idp_land", StandardCharsets.UTF_8)
                     + "&client_id=" + queryParams.get("client_id") + "&scope="
-                    + URLEncoder.encode(queryParams.get("scope"));
+                    + URLEncoder.encode(queryParams.get("scope"), StandardCharsets.UTF_8);
             redirectToURL(httpExch, redirectUrl);
         } else {
             String response = queryParams.get("error");
@@ -324,9 +324,8 @@ public class Main implements HttpHandler {
         }
     }
 
-    private static String formatParam(Map<String, String> queryParams, String name)
-            throws UnsupportedEncodingException {
-        return "<p>" + name + ": " + URLDecoder.decode(queryParams.get(name), StandardCharsets.UTF_8.name()) + "</p>";
+    private static String formatParam(Map<String, String> queryParams, String name) {
+        return "<p>" + name + ": " + URLDecoder.decode(queryParams.get(name), StandardCharsets.UTF_8) + "</p>";
     }
 
     private void handleHook(HttpExchange httpExch) throws IOException {
@@ -598,10 +597,11 @@ public class Main implements HttpHandler {
         String callbackURL = config.getProperty("mintestURL") + "/callback?out=" + out + "&toDelete=" + filesToDelete;
         System.out.println("  Callback: " + callbackURL);
         String redirectUrl = (config.getProperty(tokenRemoteSign ? "guiRemoteTokenSignURL" : "guiSignURL")) + "/sign/"
-                + URLEncoder.encode(token) + "?";
+                + URLEncoder.encode(token, StandardCharsets.UTF_8) + "?";
         if (!noRedirect)
-            redirectUrl += "redirectUrl=" + URLEncoder.encode(callbackURL) + "&";
-        redirectUrl += "HookURL=" + URLEncoder.encode(config.getProperty("mintestURL") + "/hook");
+            redirectUrl += "redirectUrl=" + URLEncoder.encode(callbackURL, StandardCharsets.UTF_8) + "&";
+        redirectUrl += "HookURL=" + URLEncoder.encode(config.getProperty("mintestURL") + "/hook",
+                StandardCharsets.UTF_8);
         if (tokenRemoteSign)
             redirectUrl += "&logging=DEBUG"; // Activate debug log for gui-remotesign
 
@@ -666,7 +666,7 @@ public class Main implements HttpHandler {
             System.out.println("  Details: " + details);
 
             htmlBody = "Signing failed\n\n<br><br>\nReference: " + ref + "<br>\nError: " + err +
-                    (null == details ? "" : ("\n<br>\nDetails: " + URLDecoder.decode(details))) +
+                    (null == details ? "" : ("\n<br>\nDetails: " + URLDecoder.decode(details, StandardCharsets.UTF_8))) +
                     "<br><br>\n\nClick <a href=\"/\">here</a> to try again\n";
         }
 

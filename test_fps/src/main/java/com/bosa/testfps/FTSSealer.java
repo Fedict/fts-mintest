@@ -23,6 +23,7 @@ import static com.bosa.testfps.Main.*;
 import static com.bosa.testfps.Tools.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
+@SuppressWarnings("null")
 public class FTSSealer extends Sealer {
 
     private String cred;

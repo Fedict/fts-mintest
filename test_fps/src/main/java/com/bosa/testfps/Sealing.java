@@ -109,14 +109,14 @@ public class Sealing {
                 "\"iat\":" + now +
                 "}";
         JWSHeader.Builder jwtHdr = new JWSHeader.Builder(oai.algo);
-        String kid = oai.signer.getKid();
+        String kid = oai.getSigner().getKid();
         if (kid != null)
             jwtHdr.keyID(kid);
         jwtHdr.type(JOSEObjectType.JWT);
         JWSObject jwsObject = new JWSObject(jwtHdr.build(), new Payload(jwtPayload));
 
         // Sign the JWS
-        oai.signer.sign(jwsObject);
+        oai.getSigner().sign(jwsObject);
 
         return jwsObject.serialize();
     }

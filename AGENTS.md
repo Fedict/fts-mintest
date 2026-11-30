@@ -12,6 +12,14 @@
 - If the required installation or JDK is unavailable under these paths, stop
   and ask before falling back to another toolchain.
 
+## Testing and implementation style
+
+- Do not create unit tests in this repository.
+- Prefer straightforward, optimistic implementations. Avoid comprehensive
+  defensive error handling or elaborate error messages unless needed for
+  correctness or explicitly requested; keep failures visible rather than
+  silently suppressing them.
+
 ## Repository model
 
 - Start with [docs/ai-project-model.md](docs/ai-project-model.md) to locate

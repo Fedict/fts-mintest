@@ -38,6 +38,7 @@ import static com.bosa.testfps.Main.secConfig;
 import static com.bosa.testfps.Sealing.getAccessToken;
 import static com.bosa.testfps.Tools.*;
 
+@SuppressWarnings("null")
 public class ScratchPad {
     public static void calcPolicyHashes() {
         calcHash("https://epolicies.just.fgov.be/bosa/eseal-policy/eDepot_Bosa_ANNA_SipENv1.1.pdf", "SHA512");

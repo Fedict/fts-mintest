@@ -10,6 +10,8 @@ source and configuration before making changes.
 - [Main.java](../test_fps/src/main/java/com/bosa/testfps/Main.java) is the
   application entry point used by the [Dockerfile](../Dockerfile).
   It reads `config.txt` and `configSec.txt`.
+[SepiaSealer.java](../test_fps/src/main/java/com/bosa/testfps/SepiaSealer.java)
+reads its RSA signer keys from `configSec.txt`, which is ignored by Git.
   Other Java sources are in [com/bosa/testfps](../test_fps/src/main/java/com/bosa/testfps).
 - [test_fps/src/main/react](../test_fps/src/main/react) contains React source;
   [test_fps/static](../test_fps/static) contains static browser assets.

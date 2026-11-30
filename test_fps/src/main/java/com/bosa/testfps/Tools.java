@@ -6,7 +6,6 @@ import io.minio.*;
 import io.minio.credentials.ClientGrantsProvider;
 import io.minio.credentials.Jwt;
 
-import org.checkerframework.checker.units.qual.s;
 import org.json.JSONObject;
 
 import java.io.*;
@@ -19,6 +18,7 @@ import java.util.*;
 import static com.bosa.testfps.Main.*;
 import static com.bosa.testfps.Sealing.getAccessToken;
 
+@SuppressWarnings("null")
 public class Tools {
     // HTTP
     // *******************************************************************************************
