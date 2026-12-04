@@ -68,8 +68,8 @@
                             test.xml</a>
                     </li>
                     <li><a target="sign"
-                            href="/sign?json=@o'in'@s'test.pdf'@S'out'@s'signed_test.pdf'@S'lang'@s'en'@S'prof'@s'PADES_1'@S'signTimeout'@s9999@c&name=XYZ&name_en=Justice&language=en&noRedirect=true">
-                            test.pdf without redirect</a></li>
+                            href="/sign?json=@o'in'@s'test.pdf'@S'out'@s'ccitt.pdf'@S'lang'@s'en'@S'prof'@s'PADES_1'@S'signTimeout'@s9999@c&name=XYZ&name_en=Justice&language=en&noRedirect=true">
+                            ccitt.pdf (with CCITT Fax image) without redirect</a></li>
 
                     <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'previewDocuments'@strue@S'requestDocumentReadConfirm'@strue@S'outFilePath'@s'out.xml'@S'signProfile'@s'XADES_MINTEST_MDOC'@S'signTimeout'@s9999@S'inputs'@s@O @o'filePath'@s'psf2_test.pdf'@S'xmlEltId'@s'PDF1'@c@S@o'filePath'@s'quotes.xml'@S'xmlEltId'@s'XML1'@S'displayXsltPath'@s'quotes.xslt'@c@S@o'filePath'@s'test.pdf'@S'xmlEltId'@s'PDF2'@c@S@o'filePath'@s'test.xml'@S'xmlEltId'@s'ID3'@c @C @c">
@@ -106,6 +106,9 @@
                     <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outFilePath'@s'sig_test.pdf'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@S'drawable'@strue@c@C@c&language=nl">
                             Bulk signing single PDF file preview (drawable)</a></li>
+                    <li><a target="sign"
+                            href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outFilePath'@s'jbig2.pdf'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@S'drawable'@strue@c@C@c&language=nl">
+                            Bulk signing single PDF JBIG2 file preview (drawable)</a></li>
                     <li><a target="sign"
                             href="/sign?json=@o'outDownload'@strue@S'selectDocuments'@strue@S'previewDocuments'@strue@S'outPathPrefix'@s'OUT_'@S'signProfile'@s'PADES_LTA'@S'signTimeout'@s9999@S'inputs'@s@O@o'filePath'@s'test.pdf'@c@C@c&language=fr&times=55">
                             Test batch maxSignatures files</a></li>
